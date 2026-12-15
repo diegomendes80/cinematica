@@ -15,21 +15,24 @@ interface HeaderProps {
   onToggleMediaType?: (type: "movies" | "series") => void;
   searchValue?: string;
   onChangeSearch?: (type: string) => void;
-  onClickLog?: (type: boolean) => void;
 }
 
 export const Header = ({
   onToggleMediaType,
   searchValue,
   onChangeSearch,
-  onClickLog,
 }: HeaderProps) => {
 
+  
   const navigate = useNavigate();
   const dispatch = useDispatch();
 
-  const handleClickSearch= () => {
+  const handleClickSearch = () => {
     dispatch(modalActions.openModalSearch());
+  };
+
+  const handleClickLogSearch = () => {
+    dispatch(modalActions.openModalLogSearch());
   };
 
   return (
@@ -60,7 +63,7 @@ export const Header = ({
 
         <Box component="div" className="header__action-review">
           <ActionButton
-            onClick={() => onClickLog?.(true)}
+            onClick={() => handleClickLogSearch()}
             icon={<AddOutlinedIcon />}
           >
             Log Resenha

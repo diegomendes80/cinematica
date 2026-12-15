@@ -11,27 +11,37 @@ import type { Media } from "../../types/media";
 
 import * as modalActions from "../../redux/modal/actions";
 import { useSelector, useDispatch } from "react-redux";
-import type {RootState} from "../../redux/root-reducer";
+import type { RootState } from "../../redux/root-reducer";
 
 export const Root = () => {
   const [mediaTypeExibition, setMediaTypeExibition] = useState("movies");
-  const [openLogSearch, setOpenLogSearch] = useState(false);
   const [searchValue, setSearchValue] = useState("");
 
-  const openReview = useSelector((state: RootState) => state.modalReducer.modalReview.openReview);
-  const openSearch = useSelector((state: RootState) => state.modalReducer.modalSearch.openSearch);
+  const openReview = useSelector(
+    (state: RootState) => state.modalReducer.modalReview.openReview,
+  );
+  const openSearch = useSelector(
+    (state: RootState) => state.modalReducer.modalSearch.openSearch,
+  );
+  const openLogSearch = useSelector(
+    (state: RootState) => state.modalReducer.modalLogSearch.openLogSearch,
+  );
 
   const [mediaToReview, setMediaToReview] = useState<Media | null>(null);
 
   const dispatch = useDispatch();
 
-    const handleClickReview = () => {
-      dispatch(modalActions.openModalReview());
-    } 
+  const handleClickReview = () => {
+    dispatch(modalActions.openModalReview());
+  };
+
+  const handleClickLogSearch = () => {
+    dispatch(modalActions.openModalLogSearch());
+  } 
 
   const handleSelectMedia = (media: Media) => {
     setMediaToReview(media);
-    setOpenLogSearch(false);
+    handleClickLogSearch();
     handleClickReview();
   };
 
@@ -47,7 +57,7 @@ export const Root = () => {
     };
   }, [openReview, openLogSearch, openSearch]);
 
-  const toggleMediaTypeExibition = ( type: "movies" | "series") => {
+  const toggleMediaTypeExibition = (type: "movies" | "series") => {
     setMediaTypeExibition(type);
 
     console.log(type);
@@ -59,32 +69,21 @@ export const Root = () => {
         onToggleMediaType={toggleMediaTypeExibition}
         searchValue={searchValue}
         onChangeSearch={setSearchValue}
-        onClickLog={setOpenLogSearch}
       ></Header>
 
       <Home typeMedia={mediaTypeExibition}></Home>
 
       <ModalLogSearch
-        openLogSearch={openLogSearch}
-        onClickClose={setOpenLogSearch}
         onSelectMedia={handleSelectMedia}
       />
 
-      {mediaToReview && (
-        <ModalReview
-          media={mediaToReview}
-          isEditing={false}
-        />
-      )}
+      {mediaToReview && <ModalReview media={mediaToReview} isEditing={false} />}
 
-      <ModalSearch
-        searchValue={searchValue}
-        onChangeSearch={setSearchValue}
-      />
+      <ModalSearch searchValue={searchValue} onChangeSearch={setSearchValue} />
 
       <Box component="div" className="main">
         <MainContent />
-       <DashboardSection />
+        <DashboardSection />
       </Box>
     </Box>
   );

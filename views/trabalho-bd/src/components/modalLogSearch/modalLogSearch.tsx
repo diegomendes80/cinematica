@@ -7,20 +7,27 @@ import type { Media } from "../../types/media";
 import { getMovie } from "../../services/movies";
 import { MediaResult } from "../UI/mediaResult/mediaResult";
 
+import * as modalActions from "../../redux/modal/actions";
+import { useSelector, useDispatch } from "react-redux";
+import type { RootState } from "../../redux/root-reducer";
+
 interface ModalLogSearchProps {
-  openLogSearch: boolean;
-  onClickClose: (close: boolean) => void;
   onSelectMedia: (media: Media) => void;
 }
 
-export const ModalLogSearch = ({
-  openLogSearch,
-  onClickClose,
-  onSelectMedia,
-}: ModalLogSearchProps) => {
+export const ModalLogSearch = ({ onSelectMedia }: ModalLogSearchProps) => {
   const [medias, setMedias] = useState<Media[]>([]);
   const inputRef = useRef<HTMLInputElement>(null);
   const [searchValue, setSearchValue] = useState("");
+
+  const dispatch = useDispatch();
+  const openLogSearch = useSelector(
+    (state: RootState) => state.modalReducer.modalLogSearch.openLogSearch,
+  );
+
+  const handleClickClose = () => {
+    dispatch(modalActions.closeModalLogSearch());
+  }
 
   useEffect(() => {
     if (!openLogSearch) return;
@@ -54,7 +61,7 @@ export const ModalLogSearch = ({
           <CloseIcon
             className="close-icon"
             fontSize="small"
-            onClick={() => onClickClose(false)}
+            onClick={() => handleClickClose()}
           />
         </Box>
 
