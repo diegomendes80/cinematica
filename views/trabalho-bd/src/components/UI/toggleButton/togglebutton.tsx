@@ -4,7 +4,7 @@ import ToggleButtonGroup from "@mui/material/ToggleButtonGroup";
 import ToggleButton from "@mui/material/ToggleButton";
 
 interface SwitchButtonProps{
-  onToggleMediaType: (type: "movies" | "series") => void;
+  onToggleMediaType: (type: "movies" | "series")=> void;
 
 }
 

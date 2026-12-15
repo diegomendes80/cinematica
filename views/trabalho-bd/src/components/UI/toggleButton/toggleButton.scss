@@ -1,27 +1,28 @@
+
 @use "../../../themes/theme.scss";
 
 .toggle-group {
-  color: var(--primary-text);
-  
+  border-radius: 1.5rem;
+  overflow: hidden;
+  border: 1px solid var(--inputBorderColor);
+
   .MuiToggleButton-root {
     background-color: var(--inputBackground);
-    border-radius: 1.5rem;
+    border: none;
+    border-radius: 0;
     padding: 10px 20px;
-    border: 1px solid var(--inputBorderColor);
+
     color: var(--primary-text);
     font-family: "Inter", sans-serif;
-    font-size:12px;
+    font-size: 12px;
     font-weight: 600;
     letter-spacing: 0.05em;
     opacity: 0.8;
+
     transition: all 0.3s ease-in-out;
 
     &:hover {
-      background: var(--inputBackground);
-    }
-
-    &.Mui-selected:hover {
-      background-color: var(--action1);
+      background-color: var(--inputBackground);
     }
 
     &.Mui-selected {
@@ -29,5 +30,14 @@
       color: var(--inputBackground);
       opacity: 1;
     }
+
+    &.Mui-selected:hover {
+      background-color: var(--action1);
+    }
+  }
+
+  // Divisão entre os dois botões
+  .MuiToggleButton-root + .MuiToggleButton-root {
+    border-left: 1px solid var(--inputBorderColor);
   }
 }
