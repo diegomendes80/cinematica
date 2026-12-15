@@ -10,6 +10,10 @@ import { Box } from "@mui/material";
 import { ModalReview } from "../../components/modalReview/modalReview";
 import { CarrouselControl } from "../UI/carrouselControl/carrouselControl";
 
+
+import { useSelector } from "react-redux";
+import type {RootState} from "../../redux/root-reducer";
+
 export const MAX_HIGHLITHED_MEDIAS = 5;
 
 interface HomeProps {
@@ -19,8 +23,9 @@ interface HomeProps {
 export const Home = ({ typeMedia }: HomeProps) => {
   const [medias, setMedias] = useState<Media[]>([]);
   const [positionHighlighted, setPositionHighlighted] = useState(0);
-  const [openReview, setOpenReview] = useState(false); 
   const mediaHighlighted = medias[positionHighlighted];
+
+  const openReview = useSelector((state: RootState) => state.modalReducer.modalReview.openReview);
 
   useEffect(() => {
     setPositionHighlighted(0);
@@ -57,8 +62,6 @@ export const Home = ({ typeMedia }: HomeProps) => {
     <Box component="div" className="home">
       <ModalReview
         isEditing={false} //mudar depois, se o filme ja tiver uma resenha do mesmo usuario
-        openReview={openReview}
-        onClickClose={setOpenReview}
         media={mediaHighlighted}
       />
 
@@ -75,7 +78,6 @@ export const Home = ({ typeMedia }: HomeProps) => {
 
       <Box component="div" className="home__action">
         <HomeActionMedia
-          onClickReview={setOpenReview}
           id={positionHighlighted}
           setMediaSaved={setMediaSaved}
           saved={mediaHighlighted.saved}

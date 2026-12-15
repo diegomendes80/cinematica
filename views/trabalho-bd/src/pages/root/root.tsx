@@ -9,6 +9,10 @@ import { ModalLogSearch } from "../../components/modalLogSearch/modalLogSearch";
 import { ModalReview } from "../../components/modalReview/modalReview";
 import type { Media } from "../../types/media";
 
+import * as modalActions from "../../redux/modal/actions";
+import { useSelector, useDispatch } from "react-redux";
+import type {RootState} from "../../redux/root-reducer";
+
 export const Root = () => {
   // const [mediaTypeExibition, setMediaTypeExibition] = useState("movies");
   const mediaTypeExibition = "movies";
@@ -16,15 +20,19 @@ export const Root = () => {
   const [openLogSearch, setOpenLogSearch] = useState(false);
   const [searchValue, setSearchValue] = useState("");
 
-  const [openReview, setOpenReview] = useState(false);
+  const openReview = useSelector((state: RootState) => state.modalReducer.modalReview.openReview);
   const [mediaToReview, setMediaToReview] = useState<Media | null>(null);
 
-  const [refreshKey, setRefreshKey] = useState(0);
+  const dispatch = useDispatch();
+
+    const handleClickReview = () => {
+      dispatch(modalActions.openModalReview());
+    } 
 
   const handleSelectMedia = (media: Media) => {
     setMediaToReview(media);
     setOpenLogSearch(false);
-    setOpenReview(true);
+    handleClickReview();
   };
 
   useEffect(() => {
@@ -65,11 +73,8 @@ export const Root = () => {
 
       {mediaToReview && (
         <ModalReview
-          openReview={openReview}
           media={mediaToReview}
           isEditing={false}
-          onClickClose={setOpenReview}
-          onSaved={() => setRefreshKey((k) => k + 1)}
         />
       )}
 
@@ -82,7 +87,7 @@ export const Root = () => {
 
       <Box component="div" className="main">
         <MainContent />
-       <DashboardSection refreshKey={refreshKey} />
+       <DashboardSection />
       </Box>
     </Box>
   );

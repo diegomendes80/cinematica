@@ -1,7 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from "react-router-dom";
-import { AuthProvider } from "./context/authContext";
+import { Provider } from "react-redux";
 import "@fontsource/bebas-neue";
 import "@fontsource/inter/400.css";
 import "@fontsource/inter/500.css";
@@ -16,12 +16,14 @@ import App from './App.tsx'
 import './themes/theme.scss';
 import './styles/global.scss';
 
-createRoot(document.getElementById("root")!).render(
+import store from "./redux/store.ts";
+
+createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <BrowserRouter>
-      <AuthProvider>
+    <Provider store={store}>
+      <BrowserRouter>
         <App />
-      </AuthProvider>
-    </BrowserRouter>
+      </BrowserRouter>
+    </Provider>
   </StrictMode>,
 );
