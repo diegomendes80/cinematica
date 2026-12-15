@@ -15,11 +15,12 @@ import type {RootState} from "../../redux/root-reducer";
 
 export const Root = () => {
   const [mediaTypeExibition, setMediaTypeExibition] = useState("movies");
-  const [openSearch, setOpenSearch] = useState(false);
   const [openLogSearch, setOpenLogSearch] = useState(false);
   const [searchValue, setSearchValue] = useState("");
 
   const openReview = useSelector((state: RootState) => state.modalReducer.modalReview.openReview);
+  const openSearch = useSelector((state: RootState) => state.modalReducer.modalSearch.openSearch);
+
   const [mediaToReview, setMediaToReview] = useState<Media | null>(null);
 
   const dispatch = useDispatch();
@@ -56,7 +57,6 @@ export const Root = () => {
     <Box component="div" className="root">
       <Header
         onToggleMediaType={toggleMediaTypeExibition}
-        onClickInputSearch={setOpenSearch}
         searchValue={searchValue}
         onChangeSearch={setSearchValue}
         onClickLog={setOpenLogSearch}
@@ -78,8 +78,6 @@ export const Root = () => {
       )}
 
       <ModalSearch
-        openSearch={openSearch}
-        onClickClose={setOpenSearch}
         searchValue={searchValue}
         onChangeSearch={setSearchValue}
       />

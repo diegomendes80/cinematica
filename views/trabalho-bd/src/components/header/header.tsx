@@ -6,11 +6,13 @@ import { ActionButton } from "../UI/actionButton/actionButton.tsx";
 import { ProfileIcon } from "../UI/profileIcon/profileIcon.tsx";
 import { Logo } from "../UI/logo/logo.tsx";
 import { SearchInput } from "../UI/searchInput/searchInput.tsx";
-import { useNavigate, useLocation } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
+
+import * as modalActions from "../../redux/modal/actions";
+import { useDispatch } from "react-redux";
 
 interface HeaderProps {
-   onToggleMediaType?: (type: "movies" | "series") => void;
-  onClickInputSearch?: (type: boolean) => void;
+  onToggleMediaType?: (type: "movies" | "series") => void;
   searchValue?: string;
   onChangeSearch?: (type: string) => void;
   onClickLog?: (type: boolean) => void;
@@ -18,12 +20,17 @@ interface HeaderProps {
 
 export const Header = ({
   onToggleMediaType,
-  onClickInputSearch,
   searchValue,
   onChangeSearch,
   onClickLog,
 }: HeaderProps) => {
+
   const navigate = useNavigate();
+  const dispatch = useDispatch();
+
+  const handleClickSearch= () => {
+    dispatch(modalActions.openModalSearch());
+  };
 
   return (
     <Box component="header" className="header">
@@ -41,7 +48,7 @@ export const Header = ({
           value={searchValue}
           onChange={(e) => onChangeSearch?.(e.target.value)}
           onFocus={() => {
-            onClickInputSearch?.(true);
+            handleClickSearch();
           }}
         />
       </Box>

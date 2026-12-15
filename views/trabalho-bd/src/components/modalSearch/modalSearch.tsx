@@ -7,21 +7,29 @@ import { MediaResult } from "../UI/mediaResult/mediaResult";
 import type { Media } from "../../types/media";
 import { getMovie } from "../../services/movies";
 
+import * as modalActions from "../../redux/modal/actions";
+import { useDispatch, useSelector } from "react-redux";
+import type {RootState} from "../../redux/root-reducer";
+
 interface ModalSearchProps {
-  openSearch: boolean;
-  onClickClose: (close: boolean) => void;
   searchValue: string;
   onChangeSearch: (type: string) => void;
 }
 
 export const ModalSearch = ({
-  openSearch,
-  onClickClose,
   searchValue,
   onChangeSearch,
 }: ModalSearchProps) => {
+
+  const openSearch = useSelector((state: RootState) => state.modalReducer.modalSearch.openSearch);
   const [medias, setMedias] = useState<Media[]>([]);
   const inputRef = useRef<HTMLInputElement>(null);
+
+  const dispatch = useDispatch();
+
+  const handleClickClose = () => {
+    dispatch(modalActions.closeModalSearch());
+  };
 
   useEffect(() => {
     if (!openSearch) return;
@@ -55,7 +63,7 @@ export const ModalSearch = ({
           <CloseIcon
             className="close-icon"
             fontSize="small"
-            onClick={() => onClickClose(false)}
+            onClick={() => handleClickClose()}
           />
         </Box>
 
@@ -72,7 +80,7 @@ export const ModalSearch = ({
 
         <Box component="div" className="result__media-container">
           {medias.map((m, i) => {
-            return <MediaResult key={i} media={m}/>;
+            return <MediaResult key={i} media={m} />;
           })}
         </Box>
       </Box>
