@@ -8,12 +8,21 @@ import AccessTimeOutlinedIcon from "@mui/icons-material/AccessTimeOutlined";
 import RateReviewOutlinedIcon from '@mui/icons-material/RateReviewOutlined';
 import BookmarkBorderOutlinedIcon from '@mui/icons-material/BookmarkBorderOutlined';
 
+import * as modalActions from "../../redux/modal/actions";
+import { useDispatch } from "react-redux";
+
 interface HomeMediaPageInfoProps {
   media: Media;
-  onClickReview: (open: boolean) => void;
 }
 
-export const HomeMediaPageInfo = ({ media, onClickReview }: HomeMediaPageInfoProps) => {
+export const HomeMediaPageInfo = ({ media }: HomeMediaPageInfoProps) => {
+
+  const dispatch = useDispatch();
+
+  const handleClickReview = () => {
+    dispatch(modalActions.openModalReview());
+  }
+
   return (
     <Box component={"div"} className="home-media-page-info-root">
       <Box component={"div"} className="page-info__banner">
@@ -62,7 +71,7 @@ export const HomeMediaPageInfo = ({ media, onClickReview }: HomeMediaPageInfoPro
         </Box>
 
         <Box component={"div"} className="content__actions">
-            <ActionButton icon={<RateReviewOutlinedIcon/>} className="review" onClick={() => onClickReview(true)}>Deixar Resenha</ActionButton>
+            <ActionButton icon={<RateReviewOutlinedIcon/>} className="review" onClick={() => handleClickReview()}>Deixar Resenha</ActionButton>
             <ActionButton icon={<BookmarkBorderOutlinedIcon/>} className="save-to-list">+ Minha Lista</ActionButton>
 
         </Box>

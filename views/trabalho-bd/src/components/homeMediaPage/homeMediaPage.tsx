@@ -6,20 +6,28 @@ import { HomeMediaPageInfo } from "../homeMediaPageInfo/homeMediaPageInfo";
 import { ModalReview } from "../modalReview/modalReview";
 import type { Media } from "../../types/media";
 
+
+
 interface HomeMediaPageProps {
   media: Media;
-  openReview: boolean;
   isEditing: Boolean;
-  onClickClose: (type: boolean) => void;
 }
 
-export const HomeMediaPage = ({ media, openReview, isEditing, onClickClose }: HomeMediaPageProps) => {
+export const HomeMediaPage = ({
+  media,
+  isEditing,
+}: HomeMediaPageProps) => {
+
+
   const navigate = useNavigate();
+
 
   return (
     <Box component={"div"} className="home-media-page-root">
-
-      <ModalReview media={media} openReview={openReview} isEditing={isEditing} onClickClose={onClickClose}/>
+      <ModalReview
+        media={media}
+        isEditing={isEditing}
+      />
 
       <Box
         component={"div"}
@@ -34,7 +42,7 @@ export const HomeMediaPage = ({ media, openReview, isEditing, onClickClose }: Ho
         </Typography>
       </Box>
 
-      <HomeMediaPageInfo media={media} onClickReview={onClickClose}/>
+      <HomeMediaPageInfo media={media} />
     </Box>
   );
 };

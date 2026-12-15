@@ -14,7 +14,6 @@ export const MediaPage = () => {
   const { name } = useParams();
   const location = useLocation();
   const media = (location.state as { media?: Media } | null)?.media;
-  const [openReview, setOpenReview] = useState(false);
 
   useEffect(() => {
     if (media) return;
@@ -22,15 +21,12 @@ export const MediaPage = () => {
 
   if (!media) return null;
 
-  
 
   return (
     <Box component={"div"} className="media-root">
       <Header />
       <HomeMediaPage
         media={media}
-        onClickClose={setOpenReview}
-        openReview={openReview}
         isEditing={false} //mudar depois, se o filme ja tiver uma resenha do mesmo usuario
       />
       <Box component={"div"} className="media__stash">
