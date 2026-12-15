@@ -1,4 +1,3 @@
-
 import "./mainContent.scss";
 import { Box } from "@mui/material";
 import { useEffect, useState } from "react";
@@ -10,20 +9,32 @@ import type { Media } from "../../types/media";
 import {
   getPopularMovies,
   getRatedMediaByGenre,
-} from "../../services/movies";
+  getPopularTvShows,
+} from "../../services/media";
 
-export const MainContent = () => {
+interface MainContentProps {
+  mediaTypeExibition: string;
+}
+
+export const MainContent = ({ mediaTypeExibition }: MainContentProps) => {
   const [medias, setMedias] = useState<Media[]>([]);
   const [recomendedMedias, setRecomendedMedias] = useState<Media[]>([]);
 
   useEffect(() => {
-    getPopularMovies().then(setMedias);
+    const fetch =
+      mediaTypeExibition === "series" ? getPopularTvShows : getPopularMovies;
+    fetch().then(setMedias);
 
-    getRatedMediaByGenre([
-      "Ação",
-      "Ficção Científica",
-    ]).then(setRecomendedMedias);
-  }, []);
+
+  const genres =
+    mediaTypeExibition === "series"
+      ? ["Ação e Aventura", "Ficção Científica e Fantasia"]
+      : ["Ação", "Aventura"];
+
+    getRatedMediaByGenre(genres, mediaTypeExibition).then(setRecomendedMedias);
+  }, [mediaTypeExibition]);
+
+
 
   return (
     <Box component="div" className="main-content-root">

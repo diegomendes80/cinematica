@@ -5,7 +5,7 @@ import CloseIcon from "@mui/icons-material/Close";
 import { SearchInput } from "../UI/searchInput/searchInput";
 import { MediaResult } from "../UI/mediaResult/mediaResult";
 import type { Media } from "../../types/media";
-import { getMovie } from "../../services/movies";
+import { getMovie } from "../../services/media";
 
 import * as modalActions from "../../redux/modal/actions";
 import { useDispatch, useSelector } from "react-redux";
