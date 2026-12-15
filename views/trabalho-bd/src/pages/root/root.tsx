@@ -82,7 +82,7 @@ export const Root = () => {
       <ModalSearch searchValue={searchValue} onChangeSearch={setSearchValue} />
 
       <Box component="div" className="main">
-        <MainContent />
+        <MainContent mediaTypeExibition={mediaTypeExibition} />
         <DashboardSection />
       </Box>
     </Box>

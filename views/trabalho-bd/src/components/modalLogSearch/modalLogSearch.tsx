@@ -4,7 +4,7 @@ import { useState, useRef, useEffect } from "react";
 import { SearchInput } from "../UI/searchInput/searchInput";
 import CloseIcon from "@mui/icons-material/Close";
 import type { Media } from "../../types/media";
-import { getMovie } from "../../services/movies";
+import { getMovie } from "../../services/media";
 import { MediaResult } from "../UI/mediaResult/mediaResult";
 
 import * as modalActions from "../../redux/modal/actions";

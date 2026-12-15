@@ -1,8 +1,8 @@
 import "./home.scss";
 import { useState, useEffect } from "react";
 import type { Media } from "../../types/media";
-import { getPopularMovies } from "../../services/movies";
-import { getPopularTvShows } from "../../services/series";
+import { getPopularMovies } from "../../services/media";
+import { getPopularTvShows } from "../../services/media";
 import { BackgroundMovie } from "../UI/backgroundMovie/backgroundMovie";
 import { HomeInfoMedia } from "../UI/homeInfoMedia/homeInfoMedia";
 import { HomeActionMedia } from "../UI/homeActionMedia/homeActionMedia";
