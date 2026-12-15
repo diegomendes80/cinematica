@@ -39,7 +39,7 @@ export const HomeMediaPageInfo = ({ media }: HomeMediaPageInfoProps) => {
         </Typography>
 
         <Box component={"div"} className="content__details">
-          <MediaRate rate={media.rating ? Number((media.rating / 2).toFixed(1)) : 0} />
+          <MediaRate rate={4.5}/>
 
           <Box component={"span"} className="details__release-year">
             <DateRangeOutlinedIcon  className="details-icon"/>

@@ -5,10 +5,9 @@ import { MediaRate } from "../mediaRate/mediaRate";
 
 interface HomeInfoMediaProps {
   media: Media;
-  nota: number;
 }
 
-export const HomeInfoMedia = ({ media, nota }: HomeInfoMediaProps) => {
+export const HomeInfoMedia = ({ media }: HomeInfoMediaProps) => {
   return (
     <Box component="div" className="info-media-root">
       <Box component="span" className="highlight-tag">
@@ -22,7 +21,7 @@ export const HomeInfoMedia = ({ media, nota }: HomeInfoMediaProps) => {
 
         <Box component="div" className="about-media">
           
-          <MediaRate rate={nota}/>
+          <MediaRate rate={4.5}/>
 
           <Typography variant="body1" className="media__p">
             {" "}
