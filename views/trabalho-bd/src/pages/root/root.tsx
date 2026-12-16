@@ -59,7 +59,6 @@ export const Root = () => {
 
   const toggleMediaTypeExibition = (type: "movies" | "series") => {
     setMediaTypeExibition(type);
-
     console.log(type);
   };
 
