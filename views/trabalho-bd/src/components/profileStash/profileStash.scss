@@ -1,17 +1,17 @@
-@use '../../themes/theme.scss';
+@use "../../themes/theme.scss";
 
-
-.profile-stash-root{
-    width: 90%;
-    display: flex;
-    align-items: flex-start;
-    column-gap: 2rem;
-    margin: 0 auto;
+.profile-stash-root {
+  width: 90%;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: start;
+  column-gap: 3rem;
 }
 
-@media(max-width:1200px){
-    .profile-stash-root{
-        flex-direction: column;
-        gap: 3rem;
-    }
+@media (max-width: 1200px) {
+  .profile-stash-root {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 2.5rem;
+  }
 }
