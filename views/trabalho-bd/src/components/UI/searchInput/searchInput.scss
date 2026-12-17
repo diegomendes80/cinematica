@@ -4,43 +4,48 @@
   width: 100%;
 
   .MuiOutlinedInput-root {
+    height: 2.5rem;
+    padding-left: 0.875rem;
     color: var(--primary-text);
     background-color: var(--inputBackground);
-    border-radius: 1.5rem;
-
+    border-radius: 0.75rem;
     font-family: "Inter", sans-serif;
+    font-size: 0.9375rem;
     font-weight: 400;
+    transition: box-shadow 0.2s ease;
 
     .MuiOutlinedInput-input {
-      //root do input
+      height: 100%;
+      padding: 0;
       color: var(--primary-text);
-      opacity: 0.8;
-      padding: 10px 0;
 
       &::placeholder {
-        //alterar coisas do placeholder
-        color: var(--primary-text);
+        color: var(--secondary-text);
+        opacity: 1;
       }
     }
 
     .MuiOutlinedInput-notchedOutline {
-      //bordar no estado normal
       border-color: var(--inputBorderColor);
+      transition: border-color 0.2s ease;
     }
 
     &:hover .MuiOutlinedInput-notchedOutline {
-      //bordar no estado hover
       border-color: var(--inputBorderHoverColor);
     }
 
-    &.Mui-focused .MuiOutlinedInput-notchedOutline {
-      //bordar no estado focus
-      border-color: var(--inputBorderFocusColor);
+    &.Mui-focused {
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--action1) 18%, transparent);
+
+      .MuiOutlinedInput-notchedOutline {
+        border-width: 1px;
+        border-color: var(--inputBorderFocusColor);
+      }
     }
   }
 
   .search__icon {
-    color: var(--primary-text);
-    opacity: 0.8;
+    font-size: 1.25rem;
+    color: var(--secondary-text);
   }
 }

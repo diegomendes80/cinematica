@@ -1,50 +1,45 @@
-
 @use "../../../themes/theme.scss";
 
 .toggle-group {
+  gap: 2px;
+  padding: 3px;
+  background-color: var(--inputBackground);
   border: 1px solid var(--inputBorderColor) !important;
-  border-radius: 1.5rem !important;
-  overflow: hidden;
+  border-radius: 0.75rem !important;
 
   .MuiToggleButton-root {
-    background-color: var(--inputBackground);
-    border: none;
-    border-radius: 0 !important;
-    padding: 10px 20px;
+    min-height: 34px;
+    margin: 0 !important;
+    padding: 0 1rem;
+    border: 0 !important;
+    border-radius: 0.5rem !important;
+    background-color: transparent;
 
-    color: var(--primary-text);
+    color: var(--secondary-text);
     font-family: "Inter", sans-serif;
-    font-size: 12px;
+    font-size: 0.875rem;
     font-weight: 600;
-    letter-spacing: 0.05em;
-    opacity: 0.8;
+    letter-spacing: 0;
+    text-transform: none;
 
-    transition: background-color 0.3s ease-in-out;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease;
 
     &:hover {
-      background-color: var(--inputBackground);
+      background-color: color-mix(in srgb, var(--primary-text) 6%, transparent);
+      color: var(--primary-text);
     }
 
-    &.Mui-selected {
-      background-color: var(--action1);
-      color: var(--inputBackground);
-      opacity: 1;
-    }
-
+    &.Mui-selected,
     &.Mui-selected:hover {
-      background-color: var(--action1);
+      background-color: var(--highlightBackground);
+      color: var(--action1);
     }
 
-    // Primeiro botão
-    &:first-of-type {
-      border-top-left-radius: 1.5rem !important;
-      border-bottom-left-radius: 1.5rem !important;
-    }
-
-    // Último botão
-    &:last-of-type {
-      border-top-right-radius: 1.5rem !important;
-      border-bottom-right-radius: 1.5rem !important;
+    &:focus-visible {
+      outline: 2px solid var(--action1);
+      outline-offset: 2px;
     }
   }
 }
