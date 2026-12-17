@@ -11,9 +11,9 @@ interface HomeInfoMediaProps {
 export const HomeInfoMedia = ({ media, nota }: HomeInfoMediaProps) => {
   return (
     <Box component="div" className="info-media-root">
-      <Box component="span" className="highlight-tag">
+      {/* <Box component="span" className="highlight-tag">
         em destaque
-      </Box>
+      </Box> */}
 
       <Box component="div" className="info-media__content">
         <Typography variant="h2" className="title-media">

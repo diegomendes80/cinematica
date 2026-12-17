@@ -89,6 +89,7 @@ export const Home = ({ typeMedia }: HomeProps) => {
           qtd_medias={medias.length}
           positionHighlited={positionHighlighted}
           onChangePosition={setNewHighlited}
+          paused={openReview}
         />
       </Box>
     </Box>

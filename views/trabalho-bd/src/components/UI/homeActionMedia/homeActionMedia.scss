@@ -1,38 +1,71 @@
 @use "../../../themes/theme.scss";
 
 .action-media-root {
-  width: 40%;
+  width: 100%;
   display: flex;
-  gap: 1rem;
+  flex-wrap: wrap;
   align-items: center;
+  gap: 0.75rem;
 
+  .rate-button,
+  .save-button {
+    min-height: 48px;
+    padding: 0 1.5rem;
+    border-radius: 0.75rem;
+    font-family: "Inter", sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      color 0.2s ease;
 
-    .save-button {
-      background-color: var(--inputBackground);
-      color: var(--primary-text);
-        border: 1px solid var(--primary-text);
-
-      
+    &:focus-visible {
+      outline: 2px solid var(--action1);
+      outline-offset: 3px;
     }
+  }
 
-    .saved{
-        background-color: var(--savedMediaButtonBackground);
-        color: var(--action1);
-        border: 1px solid var(--action1);
+  .rate-button {
+    background-color: var(--action1);
+    color: var(--mainBackground);
+    border: 1px solid transparent;
 
+    &:hover {
+      background-color: color-mix(in srgb, var(--action1) 86%, white);
     }
+  }
 
-  
+  .save-button {
+    background-color: var(--glassPanel);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    color: var(--primary-text);
+    border: 1px solid color-mix(in srgb, var(--primary-text) 22%, transparent);
+
+    &:hover {
+      border-color: var(--action1);
+      color: var(--action1);
+    }
+  }
+
+  .save-button.saved {
+    background-color: var(--savedMediaButtonBackground);
+    color: var(--action1);
+    border-color: color-mix(in srgb, var(--action1) 60%, transparent);
+  }
 }
 
-
-@media (max-width:1200px){
-    .action-media-root{
-        width: 100%;
-
-        .save-button, .rate-button{
-            font-size: 14px;
-            padding: 15px 10px;
-        }
+@media (max-width: 1200px) {
+  .action-media-root {
+    .rate-button,
+    .save-button {
+      flex: 1 1 0;
+      min-width: 0;
+      padding: 0 1rem;
+      font-size: 0.875rem;
     }
+  }
 }
