@@ -6,12 +6,12 @@
   z-index: 50;
 
   display: grid;
-  grid-template-columns: 1fr minmax(0, 36rem) 1fr;
+  grid-template-columns: 1fr minmax(0, 32rem) 1fr;
   align-items: center;
   column-gap: 2rem;
 
-  height: 4.5rem;
-  padding: 0 2.5rem;
+  height: 4rem;
+  padding: 0 5%; // mesma margem lateral do hero
 
   background-color: var(--glassPanel);
   backdrop-filter: blur(12px);
@@ -20,6 +20,9 @@
 
   .header__logo {
     justify-self: start;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
   }
 
   .header__search {
@@ -30,7 +33,7 @@
     justify-self: end;
     display: flex;
     align-items: center;
-    gap: 1rem;
+    gap: 0.75rem;
   }
 
   .header__theme-switch,
@@ -39,19 +42,12 @@
     display: flex;
     align-items: center;
   }
-
-  .header__action-review{
-      .MuiButton-root{
-        white-space: nowrap;
-        flex-shrink: 0;
-      }
-  }
 }
 
 @media (max-width: 1200px) {
   .header {
     height: auto;
-    padding: 0.75rem 1rem;
+    padding: 0.75rem 5%;
     grid-template-columns: 1fr auto;
     row-gap: 0.75rem;
 
@@ -64,21 +60,6 @@
       grid-column: 2;
       grid-row: 1;
       gap: 0.5rem;
-
-      .header__theme-switch {
-        .toggle-group {
-          .MuiToggleButton-root {
-            padding: 8px 15px;
-            font-size: 12px;
-          }
-        }
-      }
-
-      .header__profile {
-        .MuiAvatar-root.profile-icon {
-          padding: 15px;
-        }
-      }
     }
 
     .header__search {

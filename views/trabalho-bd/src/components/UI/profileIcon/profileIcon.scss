@@ -1,17 +1,22 @@
-@use '../../../themes/theme.scss';
+@use "../../../themes/theme.scss";
 
-.MuiAvatar-root.profile-icon{
-    background-color: var(--inputBackground);
-    color:var(--primary-text);
-    padding: 25px;
-    border: 1px solid var(--inputBorderColor);
-    font-family: 'JetBrains Mono', sans-serif;
-    font-weight: 600;
+.MuiAvatar-root.profile-icon {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  background-color: var(--inputBackground);
+  color: var(--primary-text);
+  border: 1px solid var(--inputBorderColor);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease;
 
-
-   &:hover{
-    cursor: pointer;
+  &:hover {
     border-color: var(--inputBorderHoverColor);
-   }
-
+    color: var(--action1);
+  }
 }
