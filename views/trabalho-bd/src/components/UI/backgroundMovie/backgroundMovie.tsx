@@ -5,14 +5,21 @@ interface BackgroundMovieProps {
   srcBannerMobile: string;
 }
 
-export const BackgroundMovie = ({ srcBanner, srcBannerMobile }: BackgroundMovieProps) => {
+export const BackgroundMovie = ({
+  srcBanner,
+  srcBannerMobile,
+}: BackgroundMovieProps) => {
   return (
-     <picture>
+    <picture>
       <source media="(max-width: 768px)" srcSet={srcBannerMobile} />
       <img
+        key={srcBanner}
         className="bg-movie-root"
         src={srcBanner}
-        alt="Banner filme"
+        alt=""
+        width={1280}
+        height={720}
+        fetchPriority="high"
       />
     </picture>
   );

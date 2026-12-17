@@ -3,13 +3,14 @@
 .home {
   position: relative;
   height: 88vh;
+  min-height: 36rem;
   overflow: hidden;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  gap: 2rem;
-
+  gap: 1.75rem;
   padding-bottom: 3rem;
+
   .home__bg-movie {
     position: absolute;
     inset: 0;
@@ -20,36 +21,34 @@
       content: "";
       position: absolute;
       inset: 0;
-
-      // topo: escurecimento leve pro header
       background:
+        // topo: escurecimento leve pro header
         linear-gradient(
           to bottom,
           rgba(8, 11, 18, 0.55) 0%,
           rgba(8, 11, 18, 0) 18%
         ),
-        // base: o gradiente principal
+        // lateral: garante leitura do título e da sinopse
         linear-gradient(
-            to top,
-            rgba(8, 11, 18, 1) 0%,
-            rgba(8, 11, 18, 0.96) 18%,
-            rgba(8, 11, 18, 0.85) 32%,
-            rgba(8, 11, 18, 0.62) 46%,
-            rgba(8, 11, 18, 0.35) 60%,
-            rgba(8, 11, 18, 0.12) 74%,
-            rgba(8, 11, 18, 0) 88%
-          );
+          to right,
+          rgba(8, 11, 18, 0.88) 0%,
+          rgba(8, 11, 18, 0.6) 30%,
+          rgba(8, 11, 18, 0) 62%
+        ),
+        // base: funde a imagem com o fundo da página
+        linear-gradient(
+          to top,
+          rgba(8, 11, 18, 1) 0%,
+          rgba(8, 11, 18, 0.9) 16%,
+          rgba(8, 11, 18, 0.5) 38%,
+          rgba(8, 11, 18, 0) 70%
+        );
     }
   }
 
-  .home__info-media {
-    width: 90%;
-    margin: 0 auto;
-    position: relative;
-    z-index: 1;
-  }
-
-  .home__action {
+  .home__info-media,
+  .home__action,
+  .home__carrousel {
     position: relative;
     z-index: 1;
     width: 90%;
@@ -57,10 +56,13 @@
   }
 
   .home__carrousel {
-    position: relative;
-    z-index: 1;
-    width: 90%;
-    margin: 0 auto;
+    display: flex;
+    justify-content: flex-start;
+  }
+}
 
+@media (min-width: 1201px) {
+  .home .home__carrousel {
+    justify-content: flex-end;
   }
 }
