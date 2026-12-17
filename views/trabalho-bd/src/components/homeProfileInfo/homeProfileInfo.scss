@@ -2,141 +2,149 @@
 
 .home-profile-info-root {
   width: 90%;
-  margin: 0 auto;
-  margin-top: 3rem;
+  margin: 2.5rem auto 0;
+  padding-bottom: 2.5rem;
   display: flex;
-  flex-direction: column;
-  gap: 5rem;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem 3rem;
+  border-bottom: 1px solid var(--inputBorderColor);
 
   .home-profile-info__presentation {
     display: flex;
-    align-items: center;
-    gap: 2rem;
+    align-items: flex-start;
+    gap: 1.5rem;
+    flex: 1 1 28rem;
+    min-width: 0;
 
     .presentation__bio {
       display: flex;
       flex-direction: column;
-      width: 60%;
+      min-width: 0;
 
       .bio__name {
+        margin: 0;
         font-family: "Bebas Neue", sans-serif;
-        font-size: 50px;
+        font-size: clamp(2.75rem, 5vw, 4.25rem);
+        line-height: 1;
+        letter-spacing: 0.02em;
         color: var(--primary-text);
-        letter-spacing: 2px;
+        overflow-wrap: anywhere;
       }
 
       .bio__usercode {
-        font-family: "JetBrains Mono", sans-serif;
+        margin-top: 0.25rem;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.9375rem;
         color: var(--action1);
       }
 
       .bio__phrase {
-        margin: 1rem 0;
-        font-family: "JetBrains Mono", sans-serif;
+        max-width: 52ch;
+        margin: 0.75rem 0 0.5rem;
+        font-family: "Inter", sans-serif;
+        font-size: 1rem;
+        font-weight: 400;
+        line-height: 1.6;
         color: var(--secondary-text);
-        font-weight: 500;
       }
 
       .bio__since {
-        font-family: "JetBrains Mono", sans-serif;
+        font-family: "Inter", sans-serif;
+        font-size: 0.8125rem;
         color: var(--secondary-text);
-        font-size: 12px;
       }
     }
   }
 
+  // um único painel, com divisores entre as métricas
   .home-profile-info__cards {
     display: flex;
-    width: 50%;
-    justify-content: space-between;
+    flex: 0 0 auto;
+    background-color: var(--homeProfileCardBg);
+    border: 1px solid var(--homeProfileCardBorder);
+    border-radius: 0.75rem;
 
     .cards__card {
-      width: 200px;
-      height: 120px;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
+      align-items: flex-start;
+      gap: 0.25rem;
+      min-width: 8.5rem;
+      padding: 1.25rem 1.75rem;
 
-      background-color: var(--homeProfileCardBg);
-      border: 1px solid var(--homeProfileCardBorder);
-      border-radius: 1rem;
-
-      font-family: "JetBrains Mono", sans-serif;
-      font-weight: 600;
-      color: var(--primary-text);
-      text-transform: uppercase;
+      & + .cards__card {
+        border-left: 1px solid var(--homeProfileCardBorder);
+      }
 
       .card__icon {
-        margin-bottom: 0.5rem;
-        font-size: 25px;
+        margin-bottom: 0.25rem;
+        font-size: 1.25rem;
+        color: var(--secondary-text);
       }
 
       .card__value {
-        font-size: 25px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 1.75rem;
         font-weight: 600;
+        line-height: 1;
+        font-variant-numeric: tabular-nums;
+        color: var(--primary-text);
       }
 
       .card__text {
+        font-family: "Inter", sans-serif;
+        font-size: 0.8125rem;
+        font-weight: 400;
+        letter-spacing: 0;
+        text-transform: none;
         color: var(--secondary-text);
-        font-size: 12px;
-        letter-spacing: 2px;
       }
     }
 
-    .reviews,
-    .saveds {
-      .card__icon,
-      .card__value {
-        color: var(--action1);
-      }
+    .reviews .card__icon,
+    .saveds .card__icon {
+      color: var(--action1);
     }
 
-    .average {
-      .card__icon,
-      .card__value {
-        color: var(--highlight);
-      }
+    .average .card__icon {
+      color: var(--highlight);
     }
   }
 }
 
 @media (max-width: 1200px) {
   .home-profile-info-root {
-    justify-content: left;
-    gap: 2rem;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+    padding-bottom: 1.5rem;
 
     .home-profile-avatar-root {
-      width: 120px;
-      height: 120px;
+     
+      width: 90px;
+      height: 85px;
+      font-size: 2.5rem;  
     }
 
     .home-profile-info__presentation {
-      flex-direction: column;
-      align-items: flex-start;
+      flex: 0 0 auto;
       gap: 1rem;
 
-      .presentation__bio {
-        width: 100%;
-
-        .bio__name {
-          font-size: 40px;
-        }
-
-        .bio__phrase {
-          font-size: 14px;
-        }
+      .presentation__bio .bio__phrase {
+        font-size: 0.9375rem;
       }
     }
 
     .home-profile-info__cards {
-      flex-wrap: wrap;
       width: 100%;
-        gap: 1rem;
 
       .cards__card {
-        width: 160px;
-        height: 120px;
+        flex: 1 1 0;
+        min-width: 0;
+        padding: 1rem;
       }
     }
   }
