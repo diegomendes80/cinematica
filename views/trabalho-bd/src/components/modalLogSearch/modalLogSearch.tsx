@@ -7,6 +7,9 @@ import type { Media } from "../../types/media";
 import { getMovie } from "../../services/media";
 import { MediaResult } from "../UI/mediaResult/mediaResult";
 
+import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
+
 import * as modalActions from "../../redux/modal/actions";
 import { useSelector, useDispatch } from "react-redux";
 import type { RootState } from "../../redux/root-reducer";
@@ -20,6 +23,9 @@ export const ModalLogSearch = ({ onSelectMedia }: ModalLogSearchProps) => {
   const inputRef = useRef<HTMLInputElement>(null);
   const [searchValue, setSearchValue] = useState("");
 
+  const root = useRef<HTMLDivElement>(null);
+  const mounted = useRef(false);
+
   const dispatch = useDispatch();
   const openLogSearch = useSelector(
     (state: RootState) => state.modalReducer.modalLogSearch.openLogSearch,
@@ -27,7 +33,7 @@ export const ModalLogSearch = ({ onSelectMedia }: ModalLogSearchProps) => {
 
   const handleClickClose = () => {
     dispatch(modalActions.closeModalLogSearch());
-  }
+  };
 
   useEffect(() => {
     if (!openLogSearch) return;
@@ -51,10 +57,60 @@ export const ModalLogSearch = ({ onSelectMedia }: ModalLogSearchProps) => {
     return () => clearTimeout(timer);
   }, [searchValue]);
 
+  useGSAP(
+    () => {
+      const overlay = root.current;
+      const panel = overlay?.querySelector(".modal-log-search-root");
+      if (!overlay || !panel) return;
+
+      gsap.killTweensOf([overlay, panel]);
+
+      if (openLogSearch) {
+        gsap.set(overlay, { display: "flex" });
+        gsap.fromTo(
+          overlay,
+          { opacity: 0 },
+          { opacity: 1, duration: 0.25, ease: "power2.out" },
+        );
+        gsap.fromTo(
+          panel,
+          { opacity: 0, scale: 0.96, y: 8 },
+          {
+            opacity: 1,
+            scale: 1,
+            y: 0,
+            duration: 0.3,
+            ease: "power3.out",
+            clearProps: "transform",
+          },
+        );
+      } else if (mounted.current) {
+        gsap.to(overlay, {
+          opacity: 0,
+          duration: 0.15,
+          ease: "power1.in",
+          onComplete: () => {
+            gsap.set(overlay, { display: "none" });
+          },
+        });
+        gsap.to(panel, {
+          opacity: 0,
+          scale: 0.98,
+          duration: 0.15,
+          ease: "power1.in",
+        });
+      }
+
+      mounted.current = true;
+    },
+    { scope: root, dependencies: [openLogSearch] },
+  );
+
   return (
     <Box
       component={"div"}
-      className={`modal-log-search-container ${openLogSearch == false ? "disable" : ""}`}
+      className={"modal-log-search-container"} 
+      ref={root}
     >
       <Box component={"div"} className="modal-log-search-root">
         <Box component="div" className="log-search__close">
