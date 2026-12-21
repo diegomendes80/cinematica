@@ -48,16 +48,17 @@
 
     .dot {
       position: relative;
-      width: 36px;
-      height: 24px; // área de toque maior que a barra visível
+      width: 28px;
+      height: 24px; // área de clique; a barra visível tem 3px
       padding: 0;
       border: 0;
       background: none;
       cursor: pointer;
       touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
 
-      // barra visível
-      &::before {
+      &::before,
+      &::after {
         content: "";
         position: absolute;
         left: 0;
@@ -66,6 +67,10 @@
         height: 3px;
         margin-top: -1.5px;
         border-radius: 2px;
+      }
+
+      // trilha
+      &::before {
         background-color: color-mix(
           in srgb,
           var(--secondary-text) 30%,
@@ -73,30 +78,11 @@
         );
       }
 
-      .dot__fill {
-        position: absolute;
-        left: 0;
-        right: 0;
-        top: 50%;
-        height: 3px;
-        margin-top: -1.5px;
-        border-radius: 2px;
+      // preenchimento (a variável --p é animada pelo GSAP)
+      &::after {
         background-color: var(--action1);
-        transform: scaleX(0);
+        transform: scaleX(var(--p, 0));
         transform-origin: left center;
-      }
-
-      &.done .dot__fill {
-        transform: scaleX(1);
-        opacity: 0.45;
-      }
-
-      &.active .dot__fill {
-        animation: carrousel-progress 5s linear forwards;
-      }
-
-      &.active.paused .dot__fill {
-        animation-play-state: paused;
       }
 
       &:focus-visible {
@@ -108,28 +94,12 @@
   }
 }
 
-@keyframes carrousel-progress {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .control-root .control__dots-display .dot.active .dot__fill {
-    animation: none;
-    transform: scaleX(1);
-  }
-}
-
 @media (max-width: 1200px) {
   .control-root {
     gap: 0.75rem;
 
     .control__dots-display .dot {
-      width: 28px;
+      width: 22px;
     }
   }
 }

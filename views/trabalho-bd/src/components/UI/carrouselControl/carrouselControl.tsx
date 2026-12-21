@@ -2,6 +2,9 @@ import "./carrouselControl.scss";
 import { Box } from "@mui/material";
 import ArrowBackIosNewOutlinedIcon from "@mui/icons-material/ArrowBackIosNewOutlined";
 import ArrowForwardIosOutlinedIcon from "@mui/icons-material/ArrowForwardIosOutlined";
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
 
 interface CarrouselControlProps {
   qtd_medias: number;
@@ -16,8 +19,34 @@ export const CarrouselControl = ({
   onChangePosition,
   paused = false,
 }: CarrouselControlProps) => {
+  const root = useRef<HTMLDivElement>(null);
+
+  useGSAP(
+    () => {
+      const dots = gsap.utils.toArray<HTMLElement>(".dot");
+      if (!dots[positionHighlited]) return;
+
+      // anteriores cheios, atual e próximos vazios
+      gsap.set(dots, { "--p": (i: number) => (i < positionHighlited ? 1 : 0) });
+
+      // com o modal aberto, a barra fica parada no início
+      if (paused) return;
+
+      gsap.to(dots[positionHighlited], {
+        "--p": 1,
+        duration: 5,
+        ease: "none",
+      });
+    },
+    {
+      scope: root,
+      dependencies: [positionHighlited, qtd_medias, paused],
+      revertOnUpdate: true,
+    },
+  );
+
   return (
-    <Box component="div" className="control-root">
+    <Box component="div" className="control-root" ref={root}>
       <Box
         component="button"
         type="button"
