@@ -7,6 +7,7 @@ import { MainContent } from "../../components/mainContent/mainContent";
 import { DashboardSection } from "../../components/dashboardSection/dashboardSection";
 import { ModalLogSearch } from "../../components/modalLogSearch/modalLogSearch";
 import { ModalReview } from "../../components/modalReview/modalReview";
+import { ModalLogin } from "../../components/modalLogin/modalLogin";
 import type { Media } from "../../types/media";
 
 import * as modalActions from "../../redux/modal/actions";
@@ -26,7 +27,9 @@ export const Root = () => {
   const openLogSearch = useSelector(
     (state: RootState) => state.modalReducer.modalLogSearch.openLogSearch,
   );
-
+ const openLogin = useSelector(
+    (state: RootState) => state.modalReducer.modalLogin.openLogin,
+  );
   const [mediaToReview, setMediaToReview] = useState<Media | null>(null);
 
   const dispatch = useDispatch();
@@ -46,7 +49,7 @@ export const Root = () => {
   };
 
   useEffect(() => {
-    if (openReview || openLogSearch || openSearch) {
+    if (openReview || openLogSearch || openSearch || openLogin) {
       document.body.style.overflow = "hidden";
     } else {
       document.body.style.overflow = "";
@@ -55,7 +58,7 @@ export const Root = () => {
     return () => {
       document.body.style.overflow = "";
     };
-  }, [openReview, openLogSearch, openSearch]);
+  }, [openReview, openLogSearch, openSearch, openLogin]);
 
   const toggleMediaTypeExibition = (type: "movies" | "series") => {
     setMediaTypeExibition(type);
@@ -79,6 +82,8 @@ export const Root = () => {
       {mediaToReview && <ModalReview media={mediaToReview} isEditing={false} />}
 
       <ModalSearch searchValue={searchValue} onChangeSearch={setSearchValue} />
+
+      <ModalLogin/>
 
       <Box component="div" className="main">
         <MainContent mediaTypeExibition={mediaTypeExibition} />

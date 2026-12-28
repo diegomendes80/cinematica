@@ -23,7 +23,6 @@ async function connect() {
 }
 
 
-
 async function getUserById(id) {
   const client = await connect();
   const res = await client.query(

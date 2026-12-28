@@ -1,0 +1,92 @@
+@use "../../themes/theme.scss";
+
+.modal-login-container {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+
+  background-color: var(--overlayBackground);
+
+  justify-content: center;
+  align-items: center;
+
+  .modal-login-root {
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    .modal-login__result {
+      width: 35%;
+      height: 80%;
+      padding: 2rem;
+      border-radius: 1rem;
+
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+
+      border: 1px solid var(--modalSearchBorderColor);
+      background-color: var(--modalSearchBackground);
+
+      backdrop-filter: blur(60px);
+      -webkit-backdrop-filter: blur(60px);
+
+      .modal-login__header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        .header__close {
+          color: var(--modalSearchCloseBtn);
+          width: 100%;
+
+          display: flex;
+          justify-content: flex-end;
+          align-self: flex-start;
+
+          .close-icon {
+            &:hover {
+              cursor: pointer;
+            }
+          }
+        }
+
+        .header__title {
+          font-family: "Bebas Neue", sans-serif;
+          color: var(--primary-text);
+          font-size: 35px;
+          white-space: nowrap;
+        }
+      }
+
+      .modal-login__quick-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+    }
+  }
+}
+
+@media (max-width: 1000px) {
+  .modal-login-root {
+    .modal-login__result {
+      width: 90%;
+    }
+  }
+}
+
+@media (max-width: 600px) {
+  .modal-login-root {
+    .modal-login__result {
+      width: 95%;
+      height: auto;
+      min-height: 70%;
+      padding: 1.5rem;
+    }
+  }
+}

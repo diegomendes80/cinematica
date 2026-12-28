@@ -1,0 +1,93 @@
+@use "../../themes/theme.scss";
+
+.login-form-root {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+
+  .login-form__field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    font-family: "JetBrains Mono", sans-serif;
+
+    label {
+      color: var(--secondary-text);
+      text-transform: uppercase;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+
+    .MuiOutlinedInput-root {
+      height: 55px;
+      border-radius: 12px;
+      background-color: var(--inputBackground);
+      color: var(--primary-text);
+
+      fieldset {
+        border-color: var(--inputBorderColor);
+      }
+
+      &:hover fieldset {
+        border-color: var(--inputBorderHoverColor);
+      }
+
+      &.Mui-focused fieldset {
+        border-color: var(--inputBorderFocusColor);
+      }
+    }
+
+    .MuiInputAdornment-root {
+      color: var(--secondary-text);
+
+      svg {
+        font-size: 18px;
+      }
+    }
+
+    .forgot-password {
+      align-self: flex-end;
+      padding: 0;
+      min-width: auto;
+      font-size: 0.7rem;
+      text-transform: none;
+      color: var(--secondary-text);
+
+      &:hover {
+        background-color: transparent;
+      }
+    }
+  }
+
+
+
+  .MuiOutlinedInput-root {
+    background-color: var(--inputBackground);
+    border-radius: 12px;
+    overflow: hidden;
+
+    input {
+      &:-webkit-autofill,
+      &:-webkit-autofill:hover,
+      &:-webkit-autofill:focus {
+        border-radius: 0;
+        -webkit-box-shadow: 0 0 0 1000px var(--inputBackground) inset;
+        -webkit-text-fill-color: var(--primary-text);
+        caret-color: var(--primary-text);
+        transition: background-color 5000s ease-in-out 0s;
+      }
+    }
+  }
+
+
+  .login-submit {
+    border-radius: 0.6rem;
+    color: var(--inputBackground);
+    background-color: var(--action1);
+    text-transform: none;
+    font-size: 1rem;
+    font-weight: 600;
+    font-family: "JetBrains Mono", sans-serif;
+  }
+}

@@ -1,6 +1,7 @@
 import "./header.scss";
 import Box from "@mui/material/Box";
 import AddOutlinedIcon from "@mui/icons-material/AddOutlined";
+import LoginOutlinedIcon from "@mui/icons-material/LoginOutlined";
 import { SwitchButton } from "../UI/toggleButton/togglebutton.tsx";
 import { ActionButton } from "../UI/actionButton/actionButton.tsx";
 import { ProfileIcon } from "../UI/profileIcon/profileIcon.tsx";
@@ -22,8 +23,9 @@ export const Header = ({
   searchValue,
   onChangeSearch,
 }: HeaderProps) => {
-
   
+  const userIsLogged = false; //parametro temporario para mostrar ou nao botão de login
+
   const navigate = useNavigate();
   const dispatch = useDispatch();
 
@@ -33,6 +35,10 @@ export const Header = ({
 
   const handleClickLogSearch = () => {
     dispatch(modalActions.openModalLogSearch());
+  };
+
+  const handleClickLogin = () => {
+    dispatch(modalActions.openModalLogin());
   };
 
   return (
@@ -71,7 +77,19 @@ export const Header = ({
         </Box>
 
         <Box component="div" className="header__profile">
-          <ProfileIcon name="Sherlock" />
+          {userIsLogged ? (
+            <ProfileIcon name="Sherlock" />
+          ) : (
+            <ActionButton
+              icon={<LoginOutlinedIcon />}
+              onClick={() => {
+                handleClickLogin();
+              }}
+            >
+              {" "}
+              Entrar{" "}
+            </ActionButton>
+          )}
         </Box>
       </Box>
     </Box>

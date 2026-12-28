@@ -41,3 +41,17 @@ export const closeModalSearch = () => {
     payload: false,
   };
 }
+
+export const openModalLogin = () => {
+  return {
+    type: modalActionTypes.modalLogin,
+    payload: true
+  };
+}
+
+export const closeModalLogin = () => {
+  return {
+    type: modalActionTypes.modalLogin,
+    payload: false
+  };
+}
