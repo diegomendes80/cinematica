@@ -1,0 +1,19 @@
+@use "../../../themes/theme.scss";
+
+.google-login-button.MuiButton-root {
+  width: 100%;
+  display: flex;
+  gap: 1rem;
+  background-color: var(--inputBackground);
+  border-radius: 0.5rem;
+  color: var(--primary-text);
+  font-family: "JetBrains Mono", sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  text-transform: none;
+  border: 1px solid var(--inputBorderColor) !important;
+
+  &:hover{
+    background-color: var(--inputBorderColor);
+  }
+}
