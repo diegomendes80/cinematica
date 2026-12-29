@@ -124,7 +124,7 @@ export const ModalLogin = () => {
             </Box>
 
           </Box>
-
+          
           <Box component="div" className="modal-login__quick-actions">
 
             <AuthToggleButton onToggle={setAuthType} />
