@@ -24,10 +24,21 @@ app.get("/users/:id", async (req, res) => {
 })
 
 app.post("/create-user", async (req, res) => {
-  const { name, usercode, email, password, profile, bio, birthdate } = req.body;
-  const user = await db.insertUser(name, usercode, email, password, profile, bio, birthdate);
-  res.sendStatus(201); //retorna status 201 (Created) para indicar que o usuário foi criado com sucesso
-  res.json(user);
+  const { name, usercode, email, password, bio, birthdate } = req.body;
+
+  try{
+    const user = await db.insertUser(name, usercode, email, password, bio, birthdate);
+    res.status(201).json(user); //retorna status 201 (Created) para indicar que o usuário foi criado com sucesso
+
+  }catch(e){
+    if(e.code == "23505"){
+      return res.status(409).json({error: "Email ou usercode já cadastrado"});
+    }
+
+    console.log(error);
+    res.status(500).json({error: "Erro ao criar usuário"})
+  }
+ 
 });
 
 
