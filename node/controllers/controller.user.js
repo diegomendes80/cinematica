@@ -12,7 +12,7 @@ export const getUserById = async (req, res, next) => {
     }
 
     res.json(user);
-    
+
   } catch (err) {
     next(err);
   }
