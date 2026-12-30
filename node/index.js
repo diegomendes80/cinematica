@@ -2,15 +2,25 @@ import "dotenv/config";
 import express from "express";
 import db from "./db.js";
 import userRouter from "./routes/routes.user.js";
+import { errorHandler } from "./middlewares/middleware.errorHandler.js";
 
 const port = process.env.PORT || 3000;
 const app = express();
+
 app.use(express.json());
 
 app.use("/user", userRouter);
 
-db.connect();
+app.use((req, res, next) => {
+  const err = new Error("Rota não encontrada");
+  err.status = 404;
+  next(err);
+})
 
+app.use(errorHandler)
+
+db.connect();
 app.listen(port, () => {
   console.log(`Servidor rodando na porta ${port}`);
 });
+
