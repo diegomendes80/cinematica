@@ -56,4 +56,22 @@ async function insertUser(name, usercode, email, password, bio, birthdate) {
   }
 }
 
-export default { connect, getUserById, insertUser };
+
+
+async function getMediaById(type, id){
+  
+  const client = await connect();
+  
+  try{
+    const res = await client.query(
+      `SELECT * FROM media WHERE type = $1 AND tmdb_id = $2`,
+      [type, id]
+    )
+    
+    return res.rows[0];
+  }finally{
+    client.release();
+  }
+}
+
+export default { connect, getUserById, insertUser, getMediaById };
