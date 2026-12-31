@@ -1,4 +1,5 @@
 import express from "express";
+import { authToken } from "../middlewares/middleware.auth.js";
 import { getUserById, createUser, updateUser, deleteUser, addSaved, removeSaved, getSavedMedias, getUserByEmail } from "../controllers/controller.user.js";
 
 const router = express.Router();
@@ -9,16 +10,16 @@ router.get("/:id", getUserById);
 
 router.get("/email/:email", getUserByEmail);
 
-router.post("/create-user", createUser);
+router.post("/create-user",  createUser);
 
-router.patch("/update-user/:id", updateUser);
+router.patch("/update-user", authToken, updateUser);
 
-router.delete("/delete-user", deleteUser);
+router.delete("/delete-user", authToken, deleteUser);
 
-router.post("/save", addSaved);
+router.post("/save", authToken, addSaved);
 
-router.post("/remove-saved", removeSaved);
+router.post("/remove-saved", authToken, removeSaved);
 
-router.get("/saved/:user_id", getSavedMedias);
+router.get("/saved", authToken, getSavedMedias);
 
 export default router;
