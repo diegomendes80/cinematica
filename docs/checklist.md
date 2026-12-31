@@ -4,10 +4,10 @@ COISAS QUE JÁ TENHO:
 - obter midia por tmdb_id;
 - Inserir Atualizar uma mídia;
 - salvar mídia; 
+- remover midia salva;
 
 
 COISAS PRA FAZER:
-- remover midia salva;
 - obter midias salvas por user;
 - linkar uma mídia a um gênero;
 - obter user pelo email;

@@ -1,5 +1,5 @@
 import express from "express";
-import { getUserById, createUser, addSaved, removeSaved } from "../controllers/controller.user.js";
+import { getUserById, createUser, addSaved, removeSaved, getSavedMedias } from "../controllers/controller.user.js";
 
 const router = express.Router();
 
@@ -9,8 +9,10 @@ router.get("/:id", getUserById);
 
 router.post("/create-user", createUser);
 
-router.post("/saved", addSaved);
+router.post("/save", addSaved);
 
 router.post("/remove-saved", removeSaved);
+
+router.get("/saved/:user_id", getSavedMedias);
 
 export default router;

@@ -143,6 +143,21 @@ async function removeSavedMedia(userId, type, tmdb_id) {
   }
 }
 
+async function getSavedMediasByUser(userId){
+  const client = await connect();
+
+  try{
+    const res = await client.query(
+      `SELECT * FROM saved WHERE user_id = $1`,
+      [userId]
+    )
+
+    return res.rows;
+  }finally{
+    client.release();
+  }
+}
+
 export default {
   connect,
   getUserById,
@@ -151,4 +166,5 @@ export default {
   upsertMedia,
   saveMedia,
   removeSavedMedia,
+  getSavedMediasByUser
 };
