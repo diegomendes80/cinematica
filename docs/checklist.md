@@ -11,7 +11,7 @@ COISAS QUE JÁ TENHO:
 - atualizar user
 - atualizar senha;
 - deletar usuario;
-
+- autenticação jwt;
 
 COISAS PRA FAZER:
 - inserir review;

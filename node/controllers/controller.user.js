@@ -1,4 +1,5 @@
 import db from "../db.js";
+import "dotenv/config";
 import { cacheMedia } from "../services/media.js";
 
 export const getUserById = async (req, res, next) => {
@@ -71,15 +72,7 @@ export const createUser = async (req, res, next) => {
 export const updateUser = async (req, res, next) => {
   try {
     const { name, usercode, email, password, bio, birthdate } = req.body;
-    const { id } = req.params;
-
-    const user = await db.getUserById(id);
-
-    if (!user) {
-      const err = new Error("Usuário não encontrado");
-      err.status = 404;
-      throw err;
-    }
+    const id = req.user.id; //parametro obtido pelo token jwt ativo
 
     const updatedUser = await db.updateUser(
       id,
@@ -112,15 +105,7 @@ export const updateUser = async (req, res, next) => {
 
 export const deleteUser = async (req, res, next) => {
   try {
-    const { id } = req.body;
-
-    const user = await db.getUserById(id);
-
-    if (!user) {
-      const err = new Error("Usuário não encontrado");
-      err.status = 404;
-      throw err;
-    }
+    const id = req.user.id;
 
     await db.deleteUser(id);
 
@@ -132,7 +117,8 @@ export const deleteUser = async (req, res, next) => {
 
 export const addSaved = async (req, res, next) => {
   try {
-    const { user_id, type, tmdb_id } = req.body;
+    const { type, tmdb_id } = req.body;
+    const user_id = req.user.id;
 
     if (!["movie", "tv"].includes(type)) {
       const err = new Error("Tipo inválido");
@@ -157,7 +143,8 @@ export const addSaved = async (req, res, next) => {
 
 export const removeSaved = async (req, res, next) => {
   try {
-    const { user_id, type, tmdb_id } = req.body;
+    const { type, tmdb_id } = req.body;
+    const user_id = req.user.id;
 
     if (!["movie", "tv"].includes(type)) {
       const err = new Error("Tipo inválido");
@@ -181,15 +168,7 @@ export const removeSaved = async (req, res, next) => {
 
 export const getSavedMedias = async (req, res, next) => {
   try {
-    const { user_id } = req.params;
-
-    const user = await db.getUserById(user_id);
-
-    if (!user) {
-      const err = new Error("Usuário não encontrado");
-      err.status = 404;
-      throw err;
-    }
+    const user_id = req.user.id;
 
     const savedMedias = await db.getSavedMediasByUser(user_id);
 
