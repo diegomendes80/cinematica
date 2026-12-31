@@ -7,10 +7,10 @@ COISAS QUE JÁ TENHO:
 - remover midia salva;
 - obter midias salvas por user;
 - linkar uma mídia a um gênero;
+- obter user pelo email;
 
 
 COISAS PRA FAZER:
-- obter user pelo email;
 - atualizar user
 - atualizar senha;
 - deletar usuario;

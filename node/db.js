@@ -28,11 +28,26 @@ async function getUserById(id) {
 
   try {
     const res = await client.query(
-      "SELECT * FROM users WHERE id = $1", //esse $1 é um placeholder para o valor do id que será passado como parâmetro na query
+      `SELECT * FROM users WHERE id = $1 AND profile = 'comum'`, //esse $1 é um placeholder para o valor do id que será passado como parâmetro na query
       [id],
     );
 
     return res.rows[0]; //retorna o primeiro usuário encontrado com o id passado (embora pela regra só possa ter um mesmo com esse id único). //retorna um objeto
+  } finally {
+    client.release();
+  }
+}
+
+async function getUserByEmail(email) {
+  const client = await connect();
+
+  try {
+    const res = await client.query(
+      `SELECT * FROM users WHERE email = $1 AND profile = 'comum'`,
+      [email],
+    );
+
+    return res.rows[0]; 
   } finally {
     client.release();
   }
@@ -177,6 +192,7 @@ async function linkMediaGenre(type, tmdb_id, genre_id) {
 export default {
   connect,
   getUserById,
+  getUserByEmail,
   insertUser,
   getMediaById,
   upsertMedia,
