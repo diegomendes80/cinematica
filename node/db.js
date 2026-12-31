@@ -47,7 +47,7 @@ async function getUserByEmail(email) {
       [email],
     );
 
-    return res.rows[0]; 
+    return res.rows[0];
   } finally {
     client.release();
   }
@@ -66,6 +66,40 @@ async function insertUser(name, usercode, email, password, bio, birthdate) {
     );
 
     return res.rows[0]; //retorna o usuário inserido
+  } finally {
+    client.release();
+  }
+}
+
+async function updateUser(
+  user_id,
+  name,
+  usercode,
+  email,
+  password,
+  bio,
+  birthdate
+) {
+  const client = await connect();
+  const newPassHash = password ? await bcrypt.hash(password, 10) : null;
+
+  try {
+    const res = await client.query(
+      `UPDATE users
+        SET
+        name = COALESCE($1, name),
+        usercode = COALESCE($2, usercode),
+        email = COALESCE($3, email),
+        p_hash = COALESCE($4, p_hash),
+        bio = COALESCE($5, bio),
+        birth_date = COALESCE($6, birth_date)
+        WHERE id = $7
+        RETURNING id, name, usercode, email, bio, birth_date;`,
+        [name, usercode, email, newPassHash, bio, birthdate, user_id]
+    );
+
+   return res.rows[0];
+
   } finally {
     client.release();
   }
@@ -194,10 +228,12 @@ export default {
   getUserById,
   getUserByEmail,
   insertUser,
+  updateUser,
   getMediaById,
   upsertMedia,
   saveMedia,
   removeSavedMedia,
   getSavedMediasByUser,
   linkMediaGenre,
+
 };

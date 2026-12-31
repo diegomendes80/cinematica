@@ -8,11 +8,11 @@ COISAS QUE JÁ TENHO:
 - obter midias salvas por user;
 - linkar uma mídia a um gênero;
 - obter user pelo email;
+- atualizar user
+- atualizar senha;
 
 
 COISAS PRA FAZER:
-- atualizar user
-- atualizar senha;
 - deletar usuario;
 - inserir review;
 - atualizar review;

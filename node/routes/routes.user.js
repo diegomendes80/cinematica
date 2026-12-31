@@ -1,5 +1,5 @@
 import express from "express";
-import { getUserById, createUser, addSaved, removeSaved, getSavedMedias, getUserByEmail } from "../controllers/controller.user.js";
+import { getUserById, createUser, updateUser, addSaved, removeSaved, getSavedMedias, getUserByEmail } from "../controllers/controller.user.js";
 
 const router = express.Router();
 
@@ -10,6 +10,8 @@ router.get("/:id", getUserById);
 router.get("/email/:email", getUserByEmail);
 
 router.post("/create-user", createUser);
+
+router.patch("/update-user/:id", updateUser);
 
 router.post("/save", addSaved);
 
