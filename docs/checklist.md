@@ -5,11 +5,11 @@ COISAS QUE JÁ TENHO:
 - Inserir Atualizar uma mídia;
 - salvar mídia; 
 - remover midia salva;
+- obter midias salvas por user;
+- linkar uma mídia a um gênero;
 
 
 COISAS PRA FAZER:
-- obter midias salvas por user;
-- linkar uma mídia a um gênero;
 - obter user pelo email;
 - atualizar user
 - atualizar senha;

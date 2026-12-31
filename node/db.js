@@ -143,17 +143,33 @@ async function removeSavedMedia(userId, type, tmdb_id) {
   }
 }
 
-async function getSavedMediasByUser(userId){
+async function getSavedMediasByUser(userId) {
   const client = await connect();
 
-  try{
-    const res = await client.query(
-      `SELECT * FROM saved WHERE user_id = $1`,
-      [userId]
-    )
+  try {
+    const res = await client.query(`SELECT * FROM saved WHERE user_id = $1`, [
+      userId,
+    ]);
 
     return res.rows;
-  }finally{
+  } finally {
+    client.release();
+  }
+}
+
+async function linkMediaGenre(type, tmdb_id, genre_id) {
+  const client = await connect();
+
+  try {
+    const res = await client.query(
+      `INSERT INTO media_genre (type, tmdb_id, genre_id) VALUES ($1, $2, $3)
+       ON CONFLICT DO NOTHING
+      `,
+      [type, tmdb_id, genre_id],
+    );
+
+    return res.rows[0];
+  } finally {
     client.release();
   }
 }
@@ -166,5 +182,6 @@ export default {
   upsertMedia,
   saveMedia,
   removeSavedMedia,
-  getSavedMediasByUser
+  getSavedMediasByUser,
+  linkMediaGenre,
 };

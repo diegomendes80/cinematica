@@ -7,7 +7,7 @@ import { fetchMedia } from "./tmdb.js";
 export async function cacheMedia(type, tmdb_id) {
   const media = await fetchMedia(type, tmdb_id);
 
-  return db.upsertMedia(
+  await db.upsertMedia(
     type,
     tmdb_id,
     media.title,
@@ -16,4 +16,8 @@ export async function cacheMedia(type, tmdb_id) {
     media.backdrop_path,
     media.popularity,
   );
+
+  for(const genre_id of media.genres){
+    await db.linkMediaGenre(type, tmdb_id, genre_id);
+  }
 }
