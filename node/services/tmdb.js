@@ -11,7 +11,7 @@ export async function fetchMedia(type, tmdb_id) {
 
   if (!res.ok) {
     const err = new Error("Mídia não encontrada no TMDB");
-    err.status = err.status == 404 ? 404 : 502;
+    err.status = res.status == 404 ? 404 : 502;
     throw err;
   }
 
@@ -24,5 +24,6 @@ export async function fetchMedia(type, tmdb_id) {
     poster_path: data.poster_path,
     backdrop_path: data.backdrop_path,
     popularity: data.popularity,
+    genres: data.genres.map((genre) => genre.id),
   };
 }
