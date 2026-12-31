@@ -1,4 +1,5 @@
 import db from "../db.js";
+import { cacheMedia } from "../services/media.js";
 
 export const getUserById = async (req, res, next) => {
   try {
@@ -12,7 +13,6 @@ export const getUserById = async (req, res, next) => {
     }
 
     res.json(user);
-
   } catch (err) {
     next(err);
   }
@@ -31,7 +31,6 @@ export const createUser = async (req, res, next) => {
     );
     res.status(201).json(user); //retorna status 201 (Created) para indicar que o usuário foi criado com sucesso
   } catch (e) {
-
     if (e.code == "23505") {
       const err = new Error("Email ou usercode já cadastrado");
       err.status = 409;
@@ -39,6 +38,61 @@ export const createUser = async (req, res, next) => {
     }
 
     console.log(e);
+    next(e);
+  }
+};
+
+export const addSaved = async (req, res, next) => {
+  try {
+    const { user_id, type, tmdb_id } = req.body;
+
+    if (!["movie", "tv"].includes(type)) {
+      const err = new Error("Tipo inválido");
+      err.status = 400;
+      throw err;
+    }
+
+    await cacheMedia(type, tmdb_id); //adciona a midia na tabela de medias
+    const saved = await db.saveMedia(user_id, type, tmdb_id); //adiciona a midia na tabela de medias saved
+
+    if (!saved) {
+      const err = new Error("Mídia já está salva");
+      err.status = 409;
+      throw err;
+    }
+
+     res.status(201).json(
+        {message: "Mídia salva com sucesso!"}
+    );
+
+  } catch (e) {
+    next(e);
+  }
+};
+
+export const removeSaved = async (req, res, next) => {
+  try {
+    const { user_id, type, tmdb_id } = req.body;
+
+    if (!["movie", "tv"].includes(type)) {
+      const err = new Error("Tipo inválido");
+      err.status = 400;
+      throw err;
+    }
+
+    const removed = await db.removeSavedMedia(user_id, type, tmdb_id);
+
+    if (!removed) {
+      const err = new Error("Mídia não encontrada na biblioteca de salvos");
+      err.status = 404;
+      throw err;
+    }
+
+    res.status(200).json(
+        {message: "Mídia removida de salvo com sucesso!"}
+    );
+    
+  } catch (e) {
     next(e);
   }
 };

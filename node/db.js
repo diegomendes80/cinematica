@@ -56,22 +56,99 @@ async function insertUser(name, usercode, email, password, bio, birthdate) {
   }
 }
 
-
-
-async function getMediaById(type, id){
-  
+async function getMediaById(type, id) {
   const client = await connect();
-  
-  try{
+
+  try {
     const res = await client.query(
       `SELECT * FROM media WHERE type = $1 AND tmdb_id = $2`,
-      [type, id]
-    )
-    
+      [type, id],
+    );
+
     return res.rows[0];
-  }finally{
+  } finally {
     client.release();
   }
 }
 
-export default { connect, getUserById, insertUser, getMediaById };
+async function upsertMedia(
+  type,
+  tmdb_id,
+  title,
+  release_year,
+  poster_path,
+  backdrop_path,
+  popularity,
+) {
+  const client = await connect();
+
+  try {
+    const res = await client.query(
+      `INSERT INTO media (type, tmdb_id, title, release_year, poster_path, backdrop_path, popularity)
+       VALUES ($1, $2, $3, $4, $5, $6, $7)
+       ON CONFLICT (type, tmdb_id) DO UPDATE SET
+         title = EXCLUDED.title,
+         release_year = EXCLUDED.release_year,
+         poster_path = EXCLUDED.poster_path,
+         backdrop_path = EXCLUDED.backdrop_path,
+         popularity = EXCLUDED.popularity
+       RETURNING *`,
+      [
+        type,
+        tmdb_id,
+        title,
+        release_year,
+        poster_path,
+        backdrop_path,
+        popularity,
+      ],
+    );
+
+    return res.rows[0];
+  } finally {
+    client.release();
+  }
+}
+
+async function saveMedia(userId, type, tmdb_id) {
+  const client = await connect();
+
+  try {
+    const res = await client.query(
+      `INSERT INTO saved (user_id, type, tmdb_id) VALUES ($1, $2, $3)
+       ON CONFLICT DO NOTHING
+       RETURNING *`,
+      [userId, type, tmdb_id],
+    );
+
+    return res.rows[0];
+  } finally {
+    client.release();
+  }
+}
+
+async function removeSavedMedia(userId, type, tmdb_id) {
+  const client = await connect();
+
+  try {
+    const res = await client.query(
+      `DELETE FROM saved WHERE user_id = $1 AND type = $2 AND tmdb_id = $3
+       RETURNING *`,
+      [userId, type, tmdb_id],
+    );
+
+    return res.rows[0];
+  } finally {
+    client.release();
+  }
+}
+
+export default {
+  connect,
+  getUserById,
+  insertUser,
+  getMediaById,
+  upsertMedia,
+  saveMedia,
+  removeSavedMedia,
+};

@@ -1,0 +1,17 @@
+import db from "../db.js";
+import { fetchMedia } from "./tmdb.js";
+
+//adiciona ou atualiza media no banco
+export async function cacheMedia(type, tmdb_id) {
+  const media = await fetchMedia(type, tmdb_id);
+
+  return db.upsertMedia(
+    type,
+    tmdb_id,
+    media.title,
+    media.release_year,
+    media.poster_path,
+    media.backdrop_path,
+    media.popularity,
+  );
+}
