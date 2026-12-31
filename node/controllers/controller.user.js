@@ -18,6 +18,23 @@ export const getUserById = async (req, res, next) => {
   }
 };
 
+export const getUserByEmail = async (req, res, next) => {
+  try {
+    const { email } = req.params;
+    const user = await db.getUserByEmail(email);
+
+    if (!user) {
+      const err = new Error("Usuário não encontrado");
+      err.status = 404;
+      throw err;
+    }
+
+    res.json(user);
+  } catch (err) {
+    next(err);
+  }
+};
+
 export const createUser = async (req, res, next) => {
   try {
     const { name, usercode, email, password, bio, birthdate } = req.body;
