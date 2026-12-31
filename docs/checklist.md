@@ -10,10 +10,10 @@ COISAS QUE JÁ TENHO:
 - obter user pelo email;
 - atualizar user
 - atualizar senha;
+- deletar usuario;
 
 
 COISAS PRA FAZER:
-- deletar usuario;
 - inserir review;
 - atualizar review;
 - deletar review;
