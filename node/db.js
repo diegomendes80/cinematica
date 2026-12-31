@@ -105,6 +105,23 @@ async function updateUser(
   }
 }
 
+async function deleteUser(user_id) {
+  const client = await connect();
+
+
+  try {
+    const res = await client.query(
+      `DELETE FROM users WHERE id = $1 AND profile = 'comum`,
+        [user_id]
+    );
+
+   return res.rows[0];
+
+  } finally {
+    client.release();
+  }
+}
+
 async function getMediaById(type, id) {
   const client = await connect();
 
@@ -229,6 +246,7 @@ export default {
   getUserByEmail,
   insertUser,
   updateUser,
+  deleteUser,
   getMediaById,
   upsertMedia,
   saveMedia,

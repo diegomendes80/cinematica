@@ -71,7 +71,7 @@ export const createUser = async (req, res, next) => {
 export const updateUser = async (req, res, next) => {
   try {
     const { name, usercode, email, password, bio, birthdate } = req.body;
-    const {id} = req.params;
+    const { id } = req.params;
 
     const user = await db.getUserById(id);
 
@@ -106,6 +106,26 @@ export const updateUser = async (req, res, next) => {
       err.status = 409;
       return next(err);
     }
+    next(e);
+  }
+};
+
+export const deleteUser = async (req, res, next) => {
+  try {
+    const { id } = req.body;
+
+    const user = await db.getUserById(id);
+
+    if (!user) {
+      const err = new Error("Usuário não encontrado");
+      err.status = 404;
+      throw err;
+    }
+
+    await db.deleteUser(id);
+
+    res.status(200).json({ message: "Usuário excluído com sucesso" });
+  } catch (e) {
     next(e);
   }
 };
