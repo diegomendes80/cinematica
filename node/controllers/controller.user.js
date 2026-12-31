@@ -38,6 +38,7 @@ export const getUserByEmail = async (req, res, next) => {
 export const createUser = async (req, res, next) => {
   try {
     const { name, usercode, email, password, bio, birthdate } = req.body;
+
     const user = await db.insertUser(
       name,
       usercode,
@@ -48,13 +49,63 @@ export const createUser = async (req, res, next) => {
     );
     res.status(201).json(user); //retorna status 201 (Created) para indicar que o usuário foi criado com sucesso
   } catch (e) {
-    if (e.code == "23505") {
-      const err = new Error("Email ou usercode já cadastrado");
+    if (e.code === "23505") {
+      let message = "Dado já cadastrado";
+
+      if (e.constraint === "users_email_key") {
+        message = "Este email já está cadastrado";
+      } else if (e.constraint === "users_usercode_key") {
+        message = "Este usercode já está em uso";
+      }
+
+      const err = new Error(message);
       err.status = 409;
       return next(err);
     }
 
     console.log(e);
+    next(e);
+  }
+};
+
+export const updateUser = async (req, res, next) => {
+  try {
+    const { name, usercode, email, password, bio, birthdate } = req.body;
+    const {id} = req.params;
+
+    const user = await db.getUserById(id);
+
+    if (!user) {
+      const err = new Error("Usuário não encontrado");
+      err.status = 404;
+      throw err;
+    }
+
+    const updatedUser = await db.updateUser(
+      id,
+      name,
+      usercode,
+      email,
+      password,
+      bio,
+      birthdate,
+    );
+
+    res.status(200).json(updatedUser);
+  } catch (e) {
+    if (e.code === "23505") {
+      let message = "Dado já cadastrado";
+
+      if (e.constraint === "users_email_key") {
+        message = "Este email já está cadastrado";
+      } else if (e.constraint === "users_usercode_key") {
+        message = "Este usercode já está em uso";
+      }
+
+      const err = new Error(message);
+      err.status = 409;
+      return next(err);
+    }
     next(e);
   }
 };
@@ -123,7 +174,6 @@ export const getSavedMedias = async (req, res, next) => {
     const savedMedias = await db.getSavedMediasByUser(user_id);
 
     res.status(200).json(savedMedias);
-
   } catch (e) {
     next(e);
   }
