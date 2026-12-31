@@ -2,6 +2,8 @@ import db from "../db.js";
 import { fetchMedia } from "./tmdb.js";
 
 //adiciona ou atualiza media no banco
+//recebe tipo e id da midia e retorna objeto com titulo, ano lançamento, poster, banner e popularidade
+//fetchMedia faz a requisiçao ao tmdbAPI
 export async function cacheMedia(type, tmdb_id) {
   const media = await fetchMedia(type, tmdb_id);
 
