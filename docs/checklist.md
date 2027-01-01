@@ -12,11 +12,11 @@ COISAS QUE JÁ TENHO:
 - atualizar senha;
 - deletar usuario;
 - autenticação jwt;
+- inserir review;
+- deletar review;
 
 COISAS PRA FAZER:
-- inserir review;
 - atualizar review;
-- deletar review;
 - obter reviews pela midia;
 - obter reviews por user;
 - obter midia rating;

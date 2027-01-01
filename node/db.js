@@ -242,6 +242,22 @@ async function linkMediaGenre(type, tmdb_id, genre_id) {
   }
 }
 
+async function getReviewById(userId, type, tmdb_id) {
+  const client = await connect();
+
+  try {
+    const res = await client.query(
+      `SELECT * FROM review WHERE user_id = $1 AND type = $2 AND tmdb_id = $3`,
+      [userId, type, tmdb_id],
+    );
+
+    return res.rows[0];
+  } finally {
+    client.release();
+  }
+}
+
+
 async function insertReview(userId, type, tmdb_id, rate, text){
   const client = await connect();
 
@@ -249,6 +265,20 @@ async function insertReview(userId, type, tmdb_id, rate, text){
     const res = await client.query(
       `INSERT INTO review (user_id, type, tmdb_id, rate, text) VALUES ($1, $2, $3, $4, $5) RETURNING *`,
       [userId, type, tmdb_id, rate, text]
+    );
+    return res.rows[0];
+  } finally {
+    client.release();
+  }
+}
+
+async function deleteReview(userId, type, tmdb_id){
+  const client = await connect();
+
+  try {
+    const res = await client.query(
+      `DELETE FROM review WHERE user_id = $1 AND type = $2 AND tmdb_id = $3  RETURNING *`,
+      [userId, type, tmdb_id]
     );
     return res.rows[0];
   } finally {
@@ -269,6 +299,8 @@ export default {
   removeSavedMedia,
   getSavedMediasByUser,
   linkMediaGenre,
+  getReviewById,
   insertReview,
+  deleteReview,
 
 };
