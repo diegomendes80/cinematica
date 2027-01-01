@@ -14,9 +14,9 @@ COISAS QUE JÁ TENHO:
 - autenticação jwt;
 - inserir review;
 - deletar review;
+- atualizar review;
 
 COISAS PRA FAZER:
-- atualizar review;
 - obter reviews pela midia;
 - obter reviews por user;
 - obter midia rating;

@@ -1,10 +1,11 @@
 import express from "express";
 import { authToken } from "../middlewares/middleware.auth.js";
-import {insertReviewByUser, deleteReviewByUser} from "../controllers/controller.review.js";
+import {insertReviewByUser, deleteReviewByUser, updateReviewByUser} from "../controllers/controller.review.js";
 
 const router = express.Router();
 
 router.post('/insert', authToken, insertReviewByUser);
 router.delete('/delete', authToken, deleteReviewByUser);
+router.put('/update', authToken, updateReviewByUser);
 
 export default router
