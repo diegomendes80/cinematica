@@ -242,6 +242,20 @@ async function linkMediaGenre(type, tmdb_id, genre_id) {
   }
 }
 
+async function insertReview(userId, type, tmdb_id, rate, text){
+  const client = await connect();
+
+  try {
+    const res = await client.query(
+      `INSERT INTO review (user_id, type, tmdb_id, rate, text) VALUES ($1, $2, $3, $4, $5) RETURNING *`,
+      [userId, type, tmdb_id, rate, text]
+    );
+    return res.rows[0];
+  } finally {
+    client.release();
+  }
+}
+
 export default {
   connect,
   getUserById,
@@ -255,5 +269,6 @@ export default {
   removeSavedMedia,
   getSavedMediasByUser,
   linkMediaGenre,
+  insertReview,
 
 };
