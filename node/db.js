@@ -28,7 +28,9 @@ async function getUserById(id) {
 
   try {
     const res = await client.query(
-      `SELECT * FROM users WHERE id = $1 AND profile = 'comum'`, //esse $1 é um placeholder para o valor do id que será passado como parâmetro na query
+      `SELECT id, name, usercode, bio, created_in
+       FROM users
+       WHERE id = $1 AND profile = 'comum'`, //esse $1 é um placeholder para o valor do id que será passado como parâmetro na query
       [id],
     );
 
@@ -38,7 +40,7 @@ async function getUserById(id) {
   }
 }
 
-async function getUserByEmail(email) {
+async function getUserByEmailForAuth(email) {
   const client = await connect();
 
   try {
@@ -243,7 +245,7 @@ async function linkMediaGenre(type, tmdb_id, genre_id) {
 export default {
   connect,
   getUserById,
-  getUserByEmail,
+  getUserByEmailForAuth,
   insertUser,
   updateUser,
   deleteUser,

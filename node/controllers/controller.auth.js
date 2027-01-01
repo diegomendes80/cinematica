@@ -7,7 +7,7 @@ export const authLogin = async (req, res, next) => {
   try {
     const { email, password } = req.body;
 
-    const user = await db.getUserByEmail(email);
+    const user = await db.getUserByEmailForAuth(email);
 
     if (!user) {
       const err = new Error("Usuário não encontrado");
