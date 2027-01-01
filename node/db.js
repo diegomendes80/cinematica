@@ -80,7 +80,7 @@ async function updateUser(
   email,
   password,
   bio,
-  birthdate
+  birthdate,
 ) {
   const client = await connect();
   const newPassHash = password ? await bcrypt.hash(password, 10) : null;
@@ -97,11 +97,10 @@ async function updateUser(
         birth_date = COALESCE($6, birth_date)
         WHERE id = $7
         RETURNING id, name, usercode, email, bio, birth_date;`,
-        [name, usercode, email, newPassHash, bio, birthdate, user_id]
+      [name, usercode, email, newPassHash, bio, birthdate, user_id],
     );
 
-   return res.rows[0];
-
+    return res.rows[0];
   } finally {
     client.release();
   }
@@ -110,15 +109,13 @@ async function updateUser(
 async function deleteUser(user_id) {
   const client = await connect();
 
-
   try {
     const res = await client.query(
       `DELETE FROM users WHERE id = $1 AND profile = 'comum`,
-        [user_id]
+      [user_id],
     );
 
-   return res.rows[0];
-
+    return res.rows[0];
   } finally {
     client.release();
   }
@@ -257,14 +254,21 @@ async function getReviewById(userId, type, tmdb_id) {
   }
 }
 
-
-async function insertReview(userId, type, tmdb_id, rate, text){
+async function upsertReview(userId, type, tmdb_id, rate, text) {
   const client = await connect();
 
   try {
     const res = await client.query(
-      `INSERT INTO review (user_id, type, tmdb_id, rate, text) VALUES ($1, $2, $3, $4, $5) RETURNING *`,
-      [userId, type, tmdb_id, rate, text]
+      ` INSERT INTO review (user_id, type, tmdb_id, rate, text)
+        VALUES ($1, $2, $3, $4, $5)
+
+        ON CONFLICT (user_id, type, tmdb_id)
+        DO UPDATE SET
+          rate = EXCLUDED.rate,
+          text = EXCLUDED.text
+
+        RETURNING *;`,
+      [userId, type, tmdb_id, rate, text],
     );
     return res.rows[0];
   } finally {
@@ -272,13 +276,13 @@ async function insertReview(userId, type, tmdb_id, rate, text){
   }
 }
 
-async function deleteReview(userId, type, tmdb_id){
+async function deleteReview(userId, type, tmdb_id) {
   const client = await connect();
 
   try {
     const res = await client.query(
       `DELETE FROM review WHERE user_id = $1 AND type = $2 AND tmdb_id = $3  RETURNING *`,
-      [userId, type, tmdb_id]
+      [userId, type, tmdb_id],
     );
     return res.rows[0];
   } finally {
@@ -300,7 +304,6 @@ export default {
   getSavedMediasByUser,
   linkMediaGenre,
   getReviewById,
-  insertReview,
+  upsertReview,
   deleteReview,
-
 };
