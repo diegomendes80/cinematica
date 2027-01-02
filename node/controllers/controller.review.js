@@ -100,3 +100,23 @@ export const deleteReviewByUser = async (req, res, next) => {
     next(err);
   }
 };
+
+
+export const getReviewsByMedia = async (req, res, next) => {
+  try{
+    const {type, tmdb_id} = req.params;
+
+     if (!["movie", "tv"].includes(type)) {
+      const err = new Error("Tipo de mídia inválida");
+      err.status = 400;
+      throw err;
+    }
+
+    const reviews = await db.getReviewsByMedia(type, tmdb_id);
+
+    res.status(200).json(reviews);
+    
+  } catch (err) {
+    next(err);
+  }
+}
