@@ -120,3 +120,16 @@ export const getReviewsByMedia = async (req, res, next) => {
     next(err);
   }
 }
+
+export const getReviewsByUser = async (req, res, next) => {
+  try{
+    const userId = req.user.id;
+
+    const reviews = await db.getReviewsByUser(userId);
+
+    res.status(200).json(reviews);
+    
+  } catch (err) {
+    next(err);
+  }
+}
