@@ -1,5 +1,6 @@
 import db from "../db.js";
 import { cacheMedia } from "../services/media.js";
+import { getMediaRating } from "../services/reviews.js";
 
 export const insertReviewByUser = async (req, res, next) => {
   try {
@@ -129,6 +130,18 @@ export const getReviewsByUser = async (req, res, next) => {
 
     res.status(200).json(reviews);
     
+  } catch (err) {
+    next(err);
+  }
+}
+
+export const getMediaAverage = async (req, res, next) => {
+  try{
+    const {type, tmdb_id} = req.params;
+
+    const rating = await getMediaRating(type, tmdb_id);
+
+    res.status(200).json({ rating });
   } catch (err) {
     next(err);
   }
