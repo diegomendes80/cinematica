@@ -15,9 +15,9 @@ COISAS QUE JÁ TENHO:
 - inserir review;
 - deletar review;
 - atualizar review;
+- obter reviews pela midia;
 
 COISAS PRA FAZER:
-- obter reviews pela midia;
 - obter reviews por user;
 - obter midia rating;
 - obter midias em alta;

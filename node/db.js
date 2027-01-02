@@ -254,6 +254,21 @@ async function getReviewById(userId, type, tmdb_id) {
   }
 }
 
+async function getReviewsByMedia(type, tmdb_id) {
+  const client = await connect();
+
+  try{
+    const res = await client.query(
+      `SELECT * FROM review WHERE type = $1 AND tmdb_id = $2`,
+      [type, tmdb_id],
+    );
+    return res.rows;
+
+  } finally {
+    client.release();
+  }
+}
+
 async function upsertReview(userId, type, tmdb_id, rate, text) {
   const client = await connect();
 
@@ -304,6 +319,7 @@ export default {
   getSavedMediasByUser,
   linkMediaGenre,
   getReviewById,
+  getReviewsByMedia,
   upsertReview,
   deleteReview,
 };
